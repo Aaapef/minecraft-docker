@@ -2,26 +2,16 @@ FROM ubuntu:resolute
 
 WORKDIR /
 
-# install Python basics
+# install basics
 RUN apt-get update && apt-get install -y --no-install-recommends \
         apt-utils\
-        python3-dev\
-        python3-pip\
-        python3-wheel\
-        iputils-ping \
-        wget\
-        less\
-        screen\
-        j2cli &&\
+        wget &&\
         apt-get clean && \
         rm -rf /var/lib/apt/lists/*
 
 #install java 17
 RUN apt-get update -y && apt-get install default-jre -y
 
-#install dependencies for mincraft
-COPY requirements.txt ./
-RUN pip3 install --no-cache-dir --break-system-packages --root-user-action=ignore requests -r requirements.txt
 
 #make and install minecraft directory 
 RUN mkdir mc-server
@@ -42,6 +32,6 @@ COPY /configs/banned-players.json /mc-server/
 
 #expose minecraft port
 EXPOSE 25565
-
+VOLUME [ "/mc-server/*" ]
 #start server
 CMD ["java", "-Xmx4G", "-Xms4G", "-jar", "/mc-server/server.jar", "nogui"]

@@ -3,15 +3,12 @@
 # Retrieved 2026-04-23, License - CC BY-SA 4.0
 
 services:
-  spigot:
-    image: ubuntu/jre:17_edge
-    tty: true
-    stdin_open: true
+  minecraft:
+    container_name: minecraft-server
+    image: nimmis/spigot
+
     ports:
       - "25565:25565"
     volumes:
-      - type: bind
-        source: ./spigot
-        target: /server
-    working_dir: /server
-    command: java -jar spigot-1.8.8.jar
+      - ./mc-server:/mc-server
+    restart: unless-stopped

@@ -6,8 +6,8 @@ services:
   minecraft:
     image: nimmis/spigot
     container_name: minecraft-server
-    user: 1000:1000
     environment:
+      - SPIGOT_UID=1132
       - EULA=TRUE
       - TZ=America/chicago
       - SPIGOT_VER=1.20

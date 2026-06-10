@@ -1,21 +1,20 @@
 # Source - https://stackoverflow.com/q/73561886
 # Posted by Chaosdave34, modified by community. See post 'Timeline' for change history
 # Retrieved 2026-04-23, License - CC BY-SA 4.0
-
 services:
   minecraft:
-    image: nimmis/spigot
-    container_name: minecraft-server
+    image: marctv/minecraft-papermc-server:1.18
+    restart: always
+    container_name: "mcserver"
     environment:
-      - SPIGOT_UID=1132
-      - EULA=TRUE
-      - TZ=America/chicago
-      - SPIGOT_VER=1.20
-      - MC__MINMEM=1g
-      - MC__MAXMEM=2g
-      - SPIGOT_AUTORESTART=yes
-    ports:
-      - 25565:57329
+      MEMORYSIZE: "1G"
+      PAPERMC_FLAGS: ""
     volumes:
-      - ./mc-srv:/minecraft
-    restart: unless-stopped
+      - minecraftserver:/data
+    ports:
+      - "25565:25565"
+    # The following allow `docker attach minecraft` to work
+    stdin_open: true
+    tty: true
+volumes:
+  minecraftserver:

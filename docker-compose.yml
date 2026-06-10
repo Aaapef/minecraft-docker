@@ -1,6 +1,4 @@
-# Source - https://stackoverflow.com/q/73561886
-# Posted by Chaosdave34, modified by community. See post 'Timeline' for change history
-# Retrieved 2026-04-23, License - CC BY-SA 4.0
+
 services:
   minecraft:
     image: marctv/minecraft-papermc-server:1.18
